@@ -1,5 +1,7 @@
 # devto-mcp-server
 
+[![CI](https://github.com/N-Graves/devto-mcp-server/actions/workflows/ci.yml/badge.svg)](https://github.com/N-Graves/devto-mcp-server/actions/workflows/ci.yml)
+
 A [Model Context Protocol](https://modelcontextprotocol.io) server for the **Dev.to / Forem API**.
 
 Every one of Forem's 139 published operations is accounted for: 49 are reachable through this server, and the other 90 are listed with the reason they are not. That claim is checked by a test against Forem's own OpenAPI spec, so when Forem ships an endpoint the build goes red rather than the README quietly becoming untrue.
