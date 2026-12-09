@@ -27,6 +27,34 @@ Get an API key from **dev.to → Settings → Extensions → API Keys**.
 
 That is the whole setup. There is no account to register, no capability to grant and no service to run alongside it — the API key is the authorization.
 
+## Use it with Claude
+
+Needs Node.js 20 or newer. The server talks over stdio, so any MCP client can run it. Credentials are explained under Configuration / Authentication below; the values here are placeholders.
+
+**Claude Code:**
+
+```bash
+claude mcp add devto-mcp -e DEVTO_API_KEY=your-dev.to-api-key -- npx -y @nasdigitaluk/devto-mcp
+```
+
+**Claude Desktop** (`claude_desktop_config.json`), or any client that takes the same shape:
+
+```json
+{
+  "mcpServers": {
+    "devto-mcp": {
+      "command": "npx",
+      "args": ["-y", "@nasdigitaluk/devto-mcp"],
+      "env": {
+        "DEVTO_API_KEY": "your-dev.to-api-key"
+      }
+    }
+  }
+}
+```
+
+Restart the client, then ask it to list the tools from `devto-mcp`. Set `MCP_READ_ONLY=1` while you are trying it out, so nothing can be changed.
+
 ## Configuration
 
 | Variable | |
@@ -90,6 +118,26 @@ npm test
 
 The coverage test names anything newly unclassified. Classify it in `scripts/generate-operations.mjs` and regenerate.
 
+## Build from source
+
+```bash
+git clone https://github.com/N-Graves/devto-mcp-server.git
+cd devto-mcp-server
+npm ci
+npm run build
+npm test
+```
+
+| Command | What it does |
+|---|---|
+| `npm run build` | Build into `dist/` |
+| `npm run generate` | Regenerate the operation catalogue from the vendored API spec |
+| `npm run start` | Run the built server on stdio |
+| `npm run test` | Run the tests |
+| `npm run lint` | Type-check (`tsc --noEmit`) |
+| `npm run smoke` | Build, then run the smoke check against the built output |
+| `npm run prepublishOnly` | Runs automatically before `npm publish` |
+
 ## Testing
 
 ```bash
@@ -105,6 +153,10 @@ That is not hypothetical. This server was extracted from one where every write t
 ## Built on
 
 [`@nasdigitaluk/mcp-server-core`](https://github.com/N-Graves/mcp-server-core) — the hardened fetch layer, pluggable authorization, error sanitisation and coverage checking shared across this family of servers.
+
+## Contributing and security
+
+See [CONTRIBUTING.md](CONTRIBUTING.md) for how to report a problem or send a change, and [SECURITY.md](SECURITY.md) for reporting a vulnerability privately. Changes are listed in [CHANGELOG.md](CHANGELOG.md).
 
 ## Licence
 
